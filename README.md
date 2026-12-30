@@ -9,6 +9,26 @@ driver.
 
 ---
 
+## Screenshots
+
+SharpCap live view:
+
+![SharpCap live view of the Zyla Alpaca camera](docs/images/SharpCap.png)
+
+Camera setup page, driver files, and the read-only details check:
+
+![Camera setup page](docs/images/AlpacaDeviceSetup1.png)
+
+![Camera details summary](docs/images/AlpacaDeviceSetup2.png)
+
+![Queried camera features, first part](docs/images/AlpacaDeviceSetup3.png)
+
+![Queried camera features, second part](docs/images/AlpacaDeviceSetup4.png)
+
+![Queried camera features, third part](docs/images/AlpacaDeviceSetup5.png)
+
+---
+
 ## Implemented ICameraV4 capabilities as of this driver version
 
 | Capability | Supported |
