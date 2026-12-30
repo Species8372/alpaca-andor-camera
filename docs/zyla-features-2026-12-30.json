@@ -1,0 +1,1278 @@
+{
+  "ObservedUtc": "2026-12-30T09:11:29.0306448+00:00",
+  "SdkVersion": "3.15.30092.0",
+  "SerialNumber": "YOURSERIAL",
+  "Features": {
+    "CameraModel": {
+      "Type": "Text",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": "ZYLA4.2PUSB321D"
+    },
+    "CameraName": {
+      "Type": "Text",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": "Zyla"
+    },
+    "CameraFamily": {
+      "Type": "Text",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": "Andor sCMOS"
+    },
+    "SerialNumber": {
+      "Type": "Text",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": "YOURSERIAL"
+    },
+    "FirmwareVersion": {
+      "Type": "Text",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": "15.8.12.0"
+    },
+    "MicrocodeVersion": {
+      "Type": "Text",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": "1090"
+    },
+    "InterfaceType": {
+      "Type": "Text",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": "USB3"
+    },
+    "SensorType": {
+      "Type": "Text",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": "CIS2020"
+    },
+    "SensorModel": {
+      "Type": "Text",
+      "Implemented": false
+    },
+    "ControllerID": {
+      "Type": "Text",
+      "Implemented": false
+    },
+    "SensorWidth": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": 2048,
+      "Min": 2048,
+      "Max": 2048
+    },
+    "SensorHeight": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": 2048,
+      "Min": 2048,
+      "Max": 2048
+    },
+    "AOIWidth": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": 2048,
+      "Min": 4,
+      "Max": 2048
+    },
+    "AOIHeight": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": 2048,
+      "Min": 8,
+      "Max": 2048
+    },
+    "AOILeft": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": 1,
+      "Min": 1,
+      "Max": 1
+    },
+    "AOITop": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": 1,
+      "Min": 1,
+      "Max": 1
+    },
+    "AOIHBin": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": 1,
+      "Min": 1,
+      "Max": 512
+    },
+    "AOIVBin": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": 1,
+      "Min": 1,
+      "Max": 2048
+    },
+    "AOIStride": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": 3072,
+      "Min": 4,
+      "Max": 8192
+    },
+    "ImageSizeBytes": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": 6291456,
+      "Min": 32,
+      "Max": 16777256
+    },
+    "FrameCount": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": 1,
+      "Min": 1,
+      "Max": 2147483646
+    },
+    "AccumulateCount": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": 1,
+      "Min": 1,
+      "Max": 2147483647
+    },
+    "Baseline": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": 100,
+      "Min": 100,
+      "Max": 100
+    },
+    "ExposedPixelHeight": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": 1024,
+      "Min": 1,
+      "Max": 3125000
+    },
+    "TimestampClock": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": 54013164913,
+      "Min": 0,
+      "Max": 9223372036854775807
+    },
+    "TimestampClockFrequency": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": 40000000,
+      "Min": 40000000,
+      "Max": 40000000
+    },
+    "BufferOverflowEvent": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": false,
+      "Readable": false
+    },
+    "EventsMissedEvent": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": false,
+      "Readable": false
+    },
+    "ExposureStartEvent": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": false,
+      "Readable": false
+    },
+    "ExposureEndEvent": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": false,
+      "Readable": false
+    },
+    "RowNExposureStartEvent": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": false,
+      "Readable": false
+    },
+    "RowNExposureEndEvent": {
+      "Type": "Integer",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": false,
+      "Readable": false
+    },
+    "LUTIndex": {
+      "Type": "Integer",
+      "Implemented": false
+    },
+    "LUTValue": {
+      "Type": "Integer",
+      "Implemented": false
+    },
+    "MultitrackCount": {
+      "Type": "Integer",
+      "Implemented": false
+    },
+    "MultitrackEnd": {
+      "Type": "Integer",
+      "Implemented": false
+    },
+    "MultitrackSelector": {
+      "Type": "Integer",
+      "Implemented": false
+    },
+    "MultitrackStart": {
+      "Type": "Integer",
+      "Implemented": false
+    },
+    "PixelWidth": {
+      "Type": "Float",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": 6.5,
+      "Min": 6.5,
+      "Max": 6.5
+    },
+    "PixelHeight": {
+      "Type": "Float",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": 6.5,
+      "Min": 6.5,
+      "Max": 6.5
+    },
+    "BytesPerPixel": {
+      "Type": "Float",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": 1.5,
+      "Min": 1,
+      "Max": 4
+    },
+    "ExposureTime": {
+      "Type": "Float",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": 0.0098304,
+      "Min": 9.6E-06,
+      "Max": 30
+    },
+    "FrameRate": {
+      "Type": "Float",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": 50.763501869412956,
+      "Min": 4.850633781273752E-05,
+      "Max": 50.763501869412956
+    },
+    "ReadoutTime": {
+      "Type": "Float",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": 0.0098304,
+      "Min": 0.0098304,
+      "Max": 0.0098304
+    },
+    "RowReadTime": {
+      "Type": "Float",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": false,
+      "Readable": true,
+      "Value": 9.6E-06,
+      "Min": 9.6E-06,
+      "Max": 2.4E-05
+    },
+    "MaxInterfaceTransferRate": {
+      "Type": "Float",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": 52.08461532388364,
+      "Min": 52.08461532388364,
+      "Max": 52.08461532388364
+    },
+    "LineScanSpeed": {
+      "Type": "Float",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": false,
+      "Readable": true,
+      "Value": 104166.66666666667,
+      "Min": 41666.666666666664,
+      "Max": 104166.66666666667
+    },
+    "ExternalTriggerDelay": {
+      "Type": "Float",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": false,
+      "Readable": true,
+      "Value": 0,
+      "Min": 0,
+      "Max": 0
+    },
+    "ShutterTransferTime": {
+      "Type": "Float",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": 0,
+      "Min": 0,
+      "Max": 20615.8430016
+    },
+    "SensorTemperature": {
+      "Type": "Float",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": 25.83,
+      "Min": -100,
+      "Max": 50
+    },
+    "TargetSensorTemperature": {
+      "Type": "Float",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": 0,
+      "Min": -50,
+      "Max": 20
+    },
+    "FanSpeedRPM": {
+      "Type": "Float",
+      "Implemented": false
+    },
+    "CameraAcquiring": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": false
+    },
+    "CameraPresent": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": true
+    },
+    "FullAOIControl": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": true
+    },
+    "VerticallyCentreAOI": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": false
+    },
+    "FastAOIFrameRateEnable": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": false
+    },
+    "Overlap": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": false
+    },
+    "RollingShutterGlobalClear": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": false
+    },
+    "SensorCooling": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": false
+    },
+    "SpuriousNoiseFilter": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": true
+    },
+    "StaticBlemishCorrection": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": true
+    },
+    "EventEnable": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": false
+    },
+    "IOInvert": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": false
+    },
+    "MetadataEnable": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": false
+    },
+    "MetadataTimestamp": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": true
+    },
+    "MetadataFrame": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "Value": true
+    },
+    "MetadataFrameInfo": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": true
+    },
+    "AlternatingReadoutDirection": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": false,
+      "Readable": true,
+      "Value": false
+    },
+    "ScanSpeedControlEnable": {
+      "Type": "Boolean",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "Value": false
+    },
+    "MultitrackBinned": {
+      "Type": "Boolean",
+      "Implemented": false
+    },
+    "AOIBinning": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "CurrentIndex": 0,
+      "Count": 5,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "1x1",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "2x2",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 2,
+          "Label": "3x3",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 3,
+          "Label": "4x4",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 4,
+          "Label": "8x8",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "1x1"
+    },
+    "AOILayout": {
+      "Type": "Enumeration",
+      "Implemented": false
+    },
+    "PixelEncoding": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "CurrentIndex": 1,
+      "Count": 10,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "Mono12",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "Mono12Packed",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 2,
+          "Label": "Mono16",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 3,
+          "Label": "RGB8Packed",
+          "Implemented": false,
+          "Available": false
+        },
+        {
+          "Index": 4,
+          "Label": "Mono12Coded",
+          "Implemented": false,
+          "Available": false
+        },
+        {
+          "Index": 5,
+          "Label": "Mono12CodedPacked",
+          "Implemented": false,
+          "Available": false
+        },
+        {
+          "Index": 6,
+          "Label": "Mono22Parallel",
+          "Implemented": false,
+          "Available": false
+        },
+        {
+          "Index": 7,
+          "Label": "Mono22PackedParallel",
+          "Implemented": false,
+          "Available": false
+        },
+        {
+          "Index": 8,
+          "Label": "Mono8",
+          "Implemented": false,
+          "Available": false
+        },
+        {
+          "Index": 9,
+          "Label": "Mono32",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "Mono12Packed"
+    },
+    "BitDepth": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "CurrentIndex": 0,
+      "Count": 2,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "12 Bit",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "16 Bit",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "12 Bit"
+    },
+    "PixelReadoutRate": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "CurrentIndex": 3,
+      "Count": 4,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "10 MHz",
+          "Implemented": false,
+          "Available": false
+        },
+        {
+          "Index": 1,
+          "Label": "100 MHz",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 2,
+          "Label": "200 MHz",
+          "Implemented": false,
+          "Available": false
+        },
+        {
+          "Index": 3,
+          "Label": "270 MHz",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "270 MHz"
+    },
+    "SimplePreAmpGainControl": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "CurrentIndex": 0,
+      "Count": 3,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "12-bit (high well capacity)",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "12-bit (low noise)",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 2,
+          "Label": "16-bit (low noise \u0026 high well capacity)",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "12-bit (high well capacity)"
+    },
+    "PreAmpGainControl": {
+      "Type": "Enumeration",
+      "Implemented": false
+    },
+    "SensorReadoutMode": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "CurrentIndex": 1,
+      "Count": 6,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "Top Down Simultaneous",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "Centre Out Simultaneous",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 2,
+          "Label": "Outside In Simultaneous",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 3,
+          "Label": "Bottom Up Simultaneous",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 4,
+          "Label": "Top Down Sequential",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 5,
+          "Label": "Bottom Up Sequential",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "Centre Out Simultaneous"
+    },
+    "ElectronicShutteringMode": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "CurrentIndex": 0,
+      "Count": 2,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "Rolling",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "Global",
+          "Implemented": false,
+          "Available": false
+        }
+      ],
+      "Value": "Rolling"
+    },
+    "ShutterOutputMode": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "CurrentIndex": 0,
+      "Count": 3,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "Closed",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "Open",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 2,
+          "Label": "Auto",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "Closed"
+    },
+    "CycleMode": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "CurrentIndex": 0,
+      "Count": 2,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "Fixed",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "Continuous",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "Fixed"
+    },
+    "TriggerMode": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "CurrentIndex": 0,
+      "Count": 7,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "Internal",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "External Level Transition",
+          "Implemented": false,
+          "Available": false
+        },
+        {
+          "Index": 2,
+          "Label": "External Start",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 3,
+          "Label": "External Exposure",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 4,
+          "Label": "Software",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 5,
+          "Label": "Advanced",
+          "Implemented": false,
+          "Available": false
+        },
+        {
+          "Index": 6,
+          "Label": "External",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "Internal"
+    },
+    "TemperatureControl": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": false,
+      "Readable": true,
+      "CurrentIndex": 0,
+      "Count": 1,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "0.00",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "0.00"
+    },
+    "TemperatureStatus": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": true,
+      "Writable": false,
+      "Readable": true,
+      "CurrentIndex": 0,
+      "Count": 6,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "Cooler Off",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "Stabilised",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 2,
+          "Label": "Cooling",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 3,
+          "Label": "Drift",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 4,
+          "Label": "Not Stabilised",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 5,
+          "Label": "Fault",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "Cooler Off"
+    },
+    "FanSpeed": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "CurrentIndex": 1,
+      "Count": 2,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "Off",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "On",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "On"
+    },
+    "EventSelector": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "CurrentIndex": 0,
+      "Count": 6,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "ExposureStartEvent",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "ExposureEndEvent",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 2,
+          "Label": "RowNExposureStartEvent",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 3,
+          "Label": "RowNExposureEndEvent",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 4,
+          "Label": "TestEvent",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 5,
+          "Label": "BufferOverflowEvent",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "ExposureStartEvent"
+    },
+    "IOSelector": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "CurrentIndex": 0,
+      "Count": 8,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "Fire 1",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "Fire N",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 2,
+          "Label": "Aux Out 1",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 3,
+          "Label": "Arm",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 4,
+          "Label": "Aux Out 2",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 5,
+          "Label": "Spare Input",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 6,
+          "Label": "External Trigger",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 7,
+          "Label": "Fire N and 1",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "Fire 1"
+    },
+    "AuxiliaryOutSource": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "CurrentIndex": 2,
+      "Count": 4,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "FireRow1",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "FireRowN",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 2,
+          "Label": "FireAll",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 3,
+          "Label": "FireAny",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "FireAll"
+    },
+    "AuxOutSourceTwo": {
+      "Type": "Enumeration",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true,
+      "CurrentIndex": 0,
+      "Count": 4,
+      "Options": [
+        {
+          "Index": 0,
+          "Label": "ExternalShutterControl",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 1,
+          "Label": "FrameClock",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 2,
+          "Label": "RowClock",
+          "Implemented": true,
+          "Available": true
+        },
+        {
+          "Index": 3,
+          "Label": "ExposedRowClock",
+          "Implemented": true,
+          "Available": true
+        }
+      ],
+      "Value": "ExternalShutterControl"
+    },
+    "AcquisitionStart": {
+      "Type": "Command",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true
+    },
+    "AcquisitionStop": {
+      "Type": "Command",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": true
+    },
+    "SoftwareTrigger": {
+      "Type": "Command",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": false
+    },
+    "TimestampClockReset": {
+      "Type": "Command",
+      "Implemented": true,
+      "ReadOnly": false,
+      "Writable": true,
+      "Readable": false
+    }
+  },
+  "Errors": []
+}
