@@ -17,7 +17,10 @@ public sealed class AlpacaCamera : IDisposable
     private volatile bool readingDetails;
     private volatile int cameraState;
     private volatile bool imageReady;
-    private int[,]? image;
+    private ushort[]? pixels;
+    private int imageWidth, imageHeight;
+    private ICameraFrame? frame;
+    private byte[]? imageBytes;
     private double? lastDuration;
     private string? lastStart;
     private int startX, startY, numX, numY;
@@ -170,12 +173,16 @@ public sealed class AlpacaCamera : IDisposable
         }
     }
 
-    public int[,] RequireImage()
+    public byte[] RequireImageBytes(uint clientTransaction, uint serverTransaction)
     {
         RequireConnected();
-        if (!imageReady || image == null)
+        if (!imageReady || pixels == null)
             throw AlpacaException.InvalidOperation("ImageArray is unavailable because ImageReady is false.");
-        return image;
+        int required = ImageBytes.HeaderBytes + checked(imageWidth * imageHeight * 2);
+        if (imageBytes == null || imageBytes.Length != required)
+            imageBytes = ImageBytes.Allocate(imageWidth, imageHeight);
+        ImageBytes.Success(imageBytes, clientTransaction, serverTransaction, pixels, imageWidth, imageHeight, frame);
+        return imageBytes;
     }
 
     public void Dispose()
@@ -221,15 +228,15 @@ public sealed class AlpacaCamera : IDisposable
             "exposuremin" => live!.ExposureMin,
             "exposureresolution" => 0.0,
             "hasshutter" => false,
-            "imagearray" => ToJson(RequireImage()),
+            "imagearray" => ToJson(RequirePixels(), imageWidth, imageHeight),
             "imageready" => imageReady,
             "lastexposureduration" => lastDuration ?? throw AlpacaException.InvalidOperation("No exposure has completed."),
             "lastexposurestarttime" => lastStart ?? throw AlpacaException.InvalidOperation("No exposure has completed."),
             "maxadu" => live!.MaxAdu,
             "maxbinx" => live!.MaxBin,
             "maxbiny" => live!.MaxBin,
-            "numx" => !subframeDirty && imageReady && image != null ? image.GetLength(0) : numX,
-            "numy" => !subframeDirty && imageReady && image != null ? image.GetLength(1) : numY,
+            "numx" => !subframeDirty && imageReady && pixels != null ? imageWidth : numX,
+            "numy" => !subframeDirty && imageReady && pixels != null ? imageHeight : numY,
             "pixelsizex" => live!.PixelSizeX,
             "pixelsizey" => live!.PixelSizeY,
             "cooleron" => controls!.CoolerOn,
@@ -320,8 +327,7 @@ public sealed class AlpacaCamera : IDisposable
                 StopLiveStream();
                 controls = camera!.SetCooler(on);
                 appliedDuration = null;
-                imageReady = false;
-                image = null;
+                ClearImage();
             }
             catch (Exception error) { throw AlpacaException.Driver(error.Message); }
         }
@@ -347,8 +353,7 @@ public sealed class AlpacaCamera : IDisposable
         // pending binned coordinates across a gain, readout, or binning change.
         if (!subframeDirty) StoreSubframe(config);
         appliedDuration = null;
-        imageReady = false;
-        image = null;
+        ClearImage();
     }
 
     private void SetBin(int binX, int binY)
@@ -412,8 +417,7 @@ public sealed class AlpacaCamera : IDisposable
                     throw AlpacaException.InvalidOperation("An exposure is already in progress.");
                 CancelIdleStop();
                 cameraState = 2;
-                imageReady = false;
-                image = null;
+                ClearImage();
                 lastError = null;
                 exposure = new CancellationTokenSource();
                 var token = exposure.Token;
@@ -442,13 +446,14 @@ public sealed class AlpacaCamera : IDisposable
                 double captureMs = System.Diagnostics.Stopwatch.GetElapsedTime(captureStarted).TotalMilliseconds;
                 AlpacaTrace.Write($"capture keep={keepStream} duration={duration} region={region} {captured.Frame.Width}x{captured.Frame.Height} {captureMs:F3}ms");
             }
-            var decoded = new ushort[checked(captured.Frame.Width * captured.Frame.Height)];
-            captured.Frame.Decode(decoded);
-            var pixels = new int[captured.Frame.Width, captured.Frame.Height];
-            for (int y = 0; y < captured.Frame.Height; y++)
-                for (int x = 0; x < captured.Frame.Width; x++)
-                    pixels[x, y] = decoded[y * captured.Frame.Width + x];
-            image = pixels;
+            int width = captured.Frame.Width, height = captured.Frame.Height;
+            int count = checked(width * height);
+            if (pixels == null || pixels.Length != count)
+                pixels = new ushort[count];
+            captured.Frame.Decode(pixels);
+            imageWidth = width;
+            imageHeight = height;
+            frame = captured.Frame;
             lastDuration = captured.Configuration.ExposureSeconds;
             var started = camera.ExposureStartUtc(captured.Frame)
                 ?? throw new InvalidOperationException("The camera frame did not include an exposure timestamp.");
@@ -462,15 +467,13 @@ public sealed class AlpacaCamera : IDisposable
         }
         catch (OperationCanceledException)
         {
-            imageReady = false;
-            image = null;
+            ClearImage();
             cameraState = camera?.State == CameraState.Faulted ? 5 : 0;
         }
         catch (Exception error)
         {
             lastError = error.Message;
-            imageReady = false;
-            image = null;
+            ClearImage();
             cameraState = 5;
         }
     }
@@ -582,8 +585,7 @@ public sealed class AlpacaCamera : IDisposable
                 closing = camera;
                 camera = null;
                 connections = 0;
-                imageReady = false;
-                image = null;
+                ClearImage();
                 lastDuration = null;
                 lastStart = null;
                 cameraState = 0;
@@ -646,14 +648,27 @@ public sealed class AlpacaCamera : IDisposable
             throw AlpacaException.Driver(lastError ?? "The camera is in an error state.");
     }
 
-    private static int[][] ToJson(int[,] pixels)
+    private ushort[] RequirePixels()
     {
-        int width = pixels.GetLength(0), height = pixels.GetLength(1);
+        RequireConnected();
+        if (!imageReady || pixels == null)
+            throw AlpacaException.InvalidOperation("ImageArray is unavailable because ImageReady is false.");
+        return pixels;
+    }
+
+    private void ClearImage()
+    {
+        imageReady = false;
+        frame = null;
+    }
+
+    private static int[][] ToJson(ushort[] pixels, int width, int height)
+    {
         var columns = new int[width][];
         for (int x = 0; x < width; x++)
         {
             columns[x] = new int[height];
-            for (int y = 0; y < height; y++) columns[x][y] = pixels[x, y];
+            for (int y = 0; y < height; y++) columns[x][y] = pixels[y * width + x];
         }
         return columns;
     }

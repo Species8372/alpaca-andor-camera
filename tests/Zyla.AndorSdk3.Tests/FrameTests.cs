@@ -28,6 +28,25 @@ public class FrameTests
     }
 
     [Fact]
+    public void Mono12WithoutPaddingWritesImageBytesWithYFastest()
+    {
+        var layout = new FrameLayout(2, 2, 4, 8, "Mono12", false);
+        byte[] raw = [0x01, 0x00, 0x02, 0x00, 0x03, 0x00, 0x04, 0x00];
+        var frame = new Sdk3Frame(layout, raw, default);
+        var destination = new byte[8];
+        Assert.True(frame.TryWriteImageBytesPixels(destination));
+        Assert.Equal(new byte[] { 0x01, 0x00, 0x03, 0x00, 0x02, 0x00, 0x04, 0x00 }, destination);
+    }
+
+    [Fact]
+    public void PackedFramesLeaveImageBytesTransposeToTheCaller()
+    {
+        var layout = new FrameLayout(2, 2, 4, 8, "Mono12Packed", false);
+        byte[] raw = [0xab, 0x3c, 0x12, 0xee, 0, 0xf0, 0xff, 0xee];
+        Assert.False(new Sdk3Frame(layout, raw, default).TryWriteImageBytesPixels(new byte[8]));
+    }
+
+    [Fact]
     public void Mono16KeepsUnsignedLittleEndianValues()
     {
         var layout = new FrameLayout(1, 2, 4, 8, "Mono16", false);

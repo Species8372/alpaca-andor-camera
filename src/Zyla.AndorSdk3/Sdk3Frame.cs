@@ -131,4 +131,35 @@ public sealed class Sdk3Frame : ICameraFrame
             }
         }
     }
+
+    /// <summary>Mono12/Mono16 with no row padding can be transposed while decoding.</summary>
+    public bool TryWriteImageBytesPixels(Span<byte> destination)
+    {
+        if (Layout.PixelEncoding is not ("Mono12" or "Mono16") || Layout.StrideBytes != Layout.Width * 2)
+            return false;
+        int width = Layout.Width, height = Layout.Height;
+        if (destination.Length < checked(width * height * 2))
+            throw new ArgumentException("Destination is too small for the frame.", nameof(destination));
+
+        const int tile = 32;
+        var raw = Raw.Span;
+        for (int y0 = 0; y0 < height; y0 += tile)
+        {
+            int y1 = Math.Min(y0 + tile, height);
+            for (int x0 = 0; x0 < width; x0 += tile)
+            {
+                int x1 = Math.Min(x0 + tile, width);
+                for (int y = y0; y < y1; y++)
+                {
+                    int row = pixelOffset + y * Layout.StrideBytes;
+                    for (int x = x0; x < x1; x++)
+                    {
+                        ushort value = BinaryPrimitives.ReadUInt16LittleEndian(raw.Slice(row + 2 * x, 2));
+                        BinaryPrimitives.WriteUInt16LittleEndian(destination.Slice((x * height + y) * 2, 2), value);
+                    }
+                }
+            }
+        }
+        return true;
+    }
 }

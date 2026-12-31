@@ -149,7 +149,7 @@ app.MapMethods("/api/v1/camera/{device:int}/{member}", ["GET", "PUT"], async (Ht
         object? value = null;
         if (imageBytes)
         {
-            var payload = ImageBytes.Success(clientTransaction, server, camera.RequireImage());
+            var payload = camera.RequireImageBytes(clientTransaction, server);
             return Finish(Results.Bytes(payload, "application/imagebytes"), $"bytes={payload.Length}");
         }
 

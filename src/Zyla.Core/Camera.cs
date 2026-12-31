@@ -32,6 +32,8 @@ public interface ICameraFrame
     DateTimeOffset ReceivedUtc { get; }
     ulong? TimestampTicks => null;
     void Decode(Span<ushort> destination);
+    /// <summary>Write UInt16 pixels with Y changing fastest. Returns false when the caller should transpose a decoded frame.</summary>
+    bool TryWriteImageBytesPixels(Span<byte> destination) => false;
 }
 
 public sealed record CapturedImage(CameraConfiguration Configuration, ICameraFrame Frame);
